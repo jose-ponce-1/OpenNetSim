@@ -192,7 +192,8 @@ Decisión del usuario (26/11/2026): descartar Google Play (requisito de cuenta d
 - [x] Validación automática en `app/src/test/java/com/opennetsim/metadata/FdroidMetadataTest.kt` (límites de F-Droid, UTF-8 sin BOM, paridad `en-US`/`es-ES`, dimensiones PNG y presencia de `changelogs/<versionCode>.txt` según `app/build.gradle.kts`).
 - [x] Puerta de calidad completa en verde: 256 tests (127 en `:core`, 129 en `:app`, 1 omitido en Windows), cobertura 90,56 %, `detekt`, `lintDebug`, `:benchmark:smokeBenchmark` y `:app:assembleRelease`.
 - [x] Cambio archivado en `openspec/changes/archive/2026-12-10-add-fdroid-metadata` y spec `fdroid-metadata` sincronizada.
-- [ ] Integración en `develop`, release `v1.0.4` (`versionCode` 5 + `changelogs/5.txt`) y envío del Merge Request a `fdroiddata`.
+- [x] Integración en `develop` (PR #32) y subida de versión para la release `1.0.4` (`versionCode` 5, `versionName` `1.0.4`, `changelogs/5.txt` en `en-US` y `es-ES`).
+- [ ] Release `v1.0.4` en GitHub y Merge Request en `fdroiddata`.
 
 ## Hoja de Ruta
 1. ~~Fidelidad de la simulación~~ (Fase 9).
