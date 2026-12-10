@@ -192,8 +192,9 @@ Decisión del usuario (26/11/2026): descartar Google Play (requisito de cuenta d
 - [x] Validación automática en `app/src/test/java/com/opennetsim/metadata/FdroidMetadataTest.kt` (límites de F-Droid, UTF-8 sin BOM, paridad `en-US`/`es-ES`, dimensiones PNG y presencia de `changelogs/<versionCode>.txt` según `app/build.gradle.kts`).
 - [x] Puerta de calidad completa en verde: 256 tests (127 en `:core`, 129 en `:app`, 1 omitido en Windows), cobertura 90,56 %, `detekt`, `lintDebug`, `:benchmark:smokeBenchmark` y `:app:assembleRelease`.
 - [x] Cambio archivado en `openspec/changes/archive/2026-12-10-add-fdroid-metadata` y spec `fdroid-metadata` sincronizada.
-- [x] Integración en `develop` (PR #32) y subida de versión para la release `1.0.4` (`versionCode` 5, `versionName` `1.0.4`, `changelogs/5.txt` en `en-US` y `es-ES`).
-- [ ] Release `v1.0.4` en GitHub y Merge Request en `fdroiddata`.
+- [x] Integración en `develop` (PR #32 y PR #33) y subida de versión para la release `1.0.4` (`versionCode` 5, `versionName` `1.0.4`, `changelogs/5.txt` en `en-US` y `es-ES`).
+- [x] Release `v1.0.4` en GitHub (10/12/2026, «OpenNetSim 1.0.4», etiqueta `v1.0.4` sobre `d19c573`, `OpenNetSim-1.0.4.apk` con SHA-256 `41a6a59c…6de082`).
+- [x] Merge Request enviado a `fdroid/fdroiddata` ([!61608](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61608), rama `com.opennetsim` en `jose-ponce/fdroiddata`, `metadata/com.opennetsim.yml` con Reproducible Builds activados).
 
 ## Hoja de Ruta
 1. ~~Fidelidad de la simulación~~ (Fase 9).
@@ -207,14 +208,14 @@ Decisión del usuario (26/11/2026): descartar Google Play (requisito de cuenta d
 8. Mejoras y publicación (actualizado el 10/12/2026):
    - ~~Pantalla «Licencias de código abierto»~~ (Fase 17).
    - ~~Publicación en Google Play~~: descartada el 26/11/2026 por el requisito de cuenta de Organización con D-U-N-S para `VpnService`; la distribución se centra en **GitHub Releases y F-Droid**.
-   - ~~Metadatos Fastlane para F-Droid (`fastlane/metadata/android/` en `en-US` y `es-ES`)~~ (Fase 18, pendiente de PR/archivado); queda subir versión (`v1.0.4`, `versionCode` 5 con `changelogs/5.txt`) y enviar el Merge Request en `fdroiddata`.
+   - ~~Metadatos Fastlane para F-Droid (`fastlane/metadata/android/` en `en-US` y `es-ES`) y envío a `fdroiddata`~~ (Fase 18, PR #32/#33/#34, release `v1.0.4` y MR `!61608` en revisión).
    - `targetSdk` 37: aplazado a junio de 2027 para adaptar los cambios de comportamiento de Android 17 con margen.
    - El aviso «Desliza para ver n perfiles más» y la animación de los chips reaparecen al volver a Simular desde otra sección (`ProfileChips.kt`). Aparcado por ahora; mejora prevista: limitar la animación a las primeras veces en `UiPreferences`.
 
 ---
 
 ## Punto de Retorno (Checkpoint)
-- **Últimos archivos modificados:** `fastlane/metadata/android/{en-US,es-ES}/` (textos, `changelogs/1.txt`–`4.txt`, `icon.png`, `featureGraphic.png` y capturas `phoneScreenshots/1.png`–`5.png`), `app/src/test/java/com/opennetsim/metadata/FdroidMetadataTest.kt`, `openspec/changes/add-fdroid-metadata/` y `project-state.md`.
-- **Estado General:** Fases 1–17 en `develop` y `main` (versiones 1.0.0–1.0.3 publicadas en GitHub). Fase 18 (`add-fdroid-metadata`) implementada en la rama `chore/fdroid-metadata`, pendiente de PR a `develop` y archivado.
-- **Artefacto de Distribución:** releases 1.0.0, 1.0.1, 1.0.2 y 1.0.3 en GitHub (`OpenNetSim-1.0.3.apk`, SHA-256 `d5016ec6da6708afa6bacffca17e4d0f8c755f3369dcf9b29cd88ad6629b45da`); localmente, `app/build/outputs/apk/release/app-release.apk` (firmado con el keystore del usuario) y `app/build/outputs/apk/debug/app-debug.apk`.
-- **Siguiente acción inmediata:** abrir PR de `chore/fdroid-metadata` a `develop`, archivar `add-fdroid-metadata`, preparar la release `v1.0.4` (`versionCode` 5 + `changelogs/5.txt` en `en-US` y `es-ES`), llevar `develop` a `main`, etiquetar `v1.0.4` y enviar el Merge Request a `fdroiddata`.
+- **Últimos archivos modificados:** `fastlane/metadata/android/{en-US,es-ES}/` (textos, `changelogs/1.txt`–`5.txt`, `icon.png`, `featureGraphic.png` y capturas `phoneScreenshots/1.png`–`5.png`), `app/build.gradle.kts` (`versionCode` 5, `versionName` `1.0.4`), `app/src/test/java/com/opennetsim/metadata/FdroidMetadataTest.kt`, `openspec/specs/fdroid-metadata/spec.md`, `openspec/changes/archive/2026-12-10-add-fdroid-metadata/` y `project-state.md`.
+- **Estado General:** Fases 1–18 en `develop` y `main`; versiones 1.0.0, 1.0.1, 1.0.2, 1.0.3 y 1.0.4 publicadas en GitHub (etiquetas `v1.0.0`–`v1.0.4`) y Merge Request `!61608` abierto en `fdroid/fdroiddata`.
+- **Artefacto de Distribución:** releases 1.0.0–1.0.4 en GitHub (`OpenNetSim-1.0.4.apk`, SHA-256 `41a6a59cf3ee0fffee47d81928e825b9bf496e2da3359c3c23eccfba416de082`); localmente, `app/build/outputs/apk/release/app-release.apk` (firmado con el keystore del usuario) y `app/build/outputs/apk/debug/app-debug.apk`.
+- **Siguiente acción inmediata:** seguir la revisión y pipeline del Merge Request `!61608` en `fdroid/fdroiddata`; más adelante, `targetSdk` 37 en junio de 2027. Para versiones siguientes: añadir `changelogs/<versionCode>.txt` en `en-US` y `es-ES`, subir `versionCode`/`versionName`, llevar `develop` a `main`, etiqueta `vX.Y.Z` y release con el mismo keystore.
