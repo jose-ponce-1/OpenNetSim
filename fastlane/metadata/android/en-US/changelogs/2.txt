@@ -1,0 +1,5 @@
+- Added full English localization alongside Spanish, following the device language.
+- Added Android 13+ per-app language selection in system settings.
+- Switching language while the simulation is active updates the UI and notification without interrupting the tunnel.
+- Prevented saved profiles from colliding with built-in preset names in either language.
+- Reduced release APK size by filtering unused library translations.

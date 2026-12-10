@@ -1,0 +1,5 @@
+Primera versión oficial de OpenNetSim:
+- Simulador de red local sin root vía VpnService (IPv4/IPv6, TCP, UDP y ping ICMP real).
+- Límites independientes de bajada/subida (20 kbps – 50 Mbps), latencia, jitter continuo, reordenación y pérdida direccional o en ráfagas.
+- Perfiles predefinidos y guardados, edición exacta de parámetros y gráfica de telemetría de 60 s.
+- Interfaz Material 3 con tema claro y oscuro.

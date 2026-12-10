@@ -1,0 +1,18 @@
+OpenNetSim lets developers, QA engineers and network enthusiasts test how Android apps behave on slow, unstable or high-latency connections directly on the device, without root access or external servers.
+
+All traffic shaping runs locally through Android's VpnService API with a pure-Kotlin userspace L3/L4 stack (TCP, UDP and real ICMP ping over IPv4 and IPv6). Enable the simulation, choose a profile and every app on the phone experiences the configured network conditions in real time.
+
+Key features:
+- Asymmetric bandwidth throttling: independent download and upload limits (20 kbps to 50 Mbps) using a Token Bucket limiter.
+- Latency, jitter and reordering: extra round-trip latency, smooth jitter that never reorders packets unintentionally, and optional packet reordering (0% to 25%).
+- Packet loss: independent upload and download loss rates, random or in bursts (Gilbert model).
+- Real ICMP ping: forwarded through unprivileged ping sockets so RTT reflects the real network plus the simulated delay.
+- Built-in and custom profiles: Slow 3G, 2G / EDGE, Flaky Wi-Fi, High Latency, Custom, plus your own saved profiles (save, delete and undo).
+- Exact parameter editing: type exact values in kbps or Mbps without imprecise sliders; invalid input never reaches the active tunnel.
+- Live telemetry: 60-second throughput chart against the configured limit, transferred, dropped and retransmitted counters, and tunnel status.
+- Bilingual Material 3 UI: light and dark themes, available in English and Spanish (including per-app language on Android 13+).
+
+Privacy and license:
+- 100% local on-device processing: no remote VPN servers, no analytics, no trackers and no ads.
+- Open source under the Apache License 2.0, with offline license viewer included.
+- Provided "as is" for network testing and QA, not as a privacy or security VPN.
