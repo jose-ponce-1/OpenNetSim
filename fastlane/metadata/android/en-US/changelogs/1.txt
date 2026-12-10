@@ -1,0 +1,5 @@
+Initial official release of OpenNetSim:
+- Local non-root VpnService network simulator (IPv4/IPv6, TCP, UDP and real ICMP ping).
+- Independent download/upload limits (20 kbps – 50 Mbps), latency, smooth jitter, reordering and directional/burst packet loss.
+- Built-in and custom saved profiles, exact parameter inputs and live 60-second telemetry chart.
+- Material 3 UI with light and dark themes.

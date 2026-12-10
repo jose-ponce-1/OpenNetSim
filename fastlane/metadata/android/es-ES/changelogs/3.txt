@@ -1,0 +1,3 @@
+- Actualizadas Jetpack Compose, Material 3, librerías AndroidX y Kotlin Coroutines.
+- Actualizado targetSdk a Android 16 (API 36) y compileSdk a 37.1 manteniendo el aspecto y comportamiento de la interfaz.
+- Migradas APIs obsoletas de Compose y estabilizados los tests de jitter.

@@ -1,0 +1,3 @@
+- Updated Jetpack Compose, Material 3, AndroidX libraries and Kotlin Coroutines.
+- Updated targetSdk to Android 16 (API 36) and compileSdk to 37.1 while preserving the existing UI appearance and behavior.
+- Migrated deprecated Compose and BottomSheet APIs and stabilized jitter unit tests.
