@@ -1,0 +1,3 @@
+- Added offline Open Source Licenses viewer in About, listing all bundled dependencies and the full Apache 2.0 license text in English and Spanish.
+- Fixed dark-mode Snackbar contrast and disabled system force-dark overrides.
+- Cleaned up Google Play packaging: disabled DependencyInfo block for reproducible F-Droid builds and always show the Ko-fi support link.

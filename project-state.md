@@ -183,8 +183,17 @@ Decisión del usuario (26/11/2026): descartar Google Play (requisito de cuenta d
 - [x] Puerta de calidad completa en verde: 251 tests (127 en `:core`, 124 en `:app`, 1 omitido en Windows), cobertura 90,6 %, `detekt`, `lintDebug`, `:benchmark:smokeBenchmark` y `:app:assembleRelease` firmado (1,52 MB, `DependencyInfo` ausente).
 - [x] Verificación final del usuario en su teléfono tras el arreglo del `Snackbar` en modo oscuro (27/11/2026: «Acerca de», «Licencias de código abierto», lectura offline y `Snackbar` en modo oscuro funcionan correctamente).
 - [x] Cambio archivado en `openspec/changes/archive/2026-11-27-add-open-source-licenses` y spec `app-navigation` sincronizada.
-- [x] Integración en `develop` (PR #28) y subida de versión para la release `1.0.3` (`versionCode` 4, `versionName` `1.0.3`).
-- [ ] Release `v1.0.3` en GitHub.
+- [x] Integración en `develop` (PR #28 y PR #29) y subida de versión para la release `1.0.3` (`versionCode` 4, `versionName` `1.0.3`).
+- [x] Release `v1.0.3` en GitHub (27/11/2026, «OpenNetSim 1.0.3», etiqueta `v1.0.3` sobre `fb2a5a4`, `OpenNetSim-1.0.3.apk` con SHA-256 `d5016ec6…29b45da`).
+
+### Fase 18: Metadatos de F-Droid (cambio OpenSpec `add-fdroid-metadata`, rama `chore/fdroid-metadata`)
+- [x] Estructura Fastlane en `fastlane/metadata/android/` para `en-US` y `es-ES` (`title.txt`, `short_description.txt` ≤ 80 caracteres, `full_description.txt` ≤ 4000 caracteres y `changelogs/1.txt`–`4.txt` ≤ 500 caracteres en UTF-8 sin BOM).
+- [x] Gráficos de tienda en `en-US/images/` (`icon.png` 512×512 vectorial y `featureGraphic.png` 1024×500 sin texto dependiente de idioma) y 5 capturas verticales localizadas (`720×1600` PNG) en `en-US/images/phoneScreenshots/` (capturadas en el emulador `Medium_Phone_API_37.0`) y `es-ES/images/phoneScreenshots/` (`1.png`–`5.png`).
+- [x] Validación automática en `app/src/test/java/com/opennetsim/metadata/FdroidMetadataTest.kt` (límites de F-Droid, UTF-8 sin BOM, paridad `en-US`/`es-ES`, dimensiones PNG y presencia de `changelogs/<versionCode>.txt` según `app/build.gradle.kts`).
+- [x] Puerta de calidad completa en verde: 256 tests (127 en `:core`, 129 en `:app`, 1 omitido en Windows), cobertura 90,56 %, `detekt`, `lintDebug`, `:benchmark:smokeBenchmark` y `:app:assembleRelease`.
+- [x] Cambio archivado en `openspec/changes/archive/2026-12-10-add-fdroid-metadata` y spec `fdroid-metadata` sincronizada.
+- [x] Integración en `develop` (PR #32) y subida de versión para la release `1.0.4` (`versionCode` 5, `versionName` `1.0.4`, `changelogs/5.txt` en `en-US` y `es-ES`).
+- [ ] Release `v1.0.4` en GitHub y Merge Request en `fdroiddata`.
 
 ## Hoja de Ruta
 1. ~~Fidelidad de la simulación~~ (Fase 9).
@@ -195,17 +204,17 @@ Decisión del usuario (26/11/2026): descartar Google Play (requisito de cuenta d
    - Test de velocidad de Google cancelado y repetido enseguida (observado por el usuario el 17/11/2026 con la release): mide menos de lo configurado; si se deja terminar, el siguiente es normal. Causa medida: los sockets TCP exteriores acumulaban varios MB sin leer en el kernel (hasta 6,9 MB por conexión), que se seguían entregando por el límite. Resuelto en el cambio `clamp-outer-receive-window` (PR #11, archivado): `SO_RCVBUF` y `TCP_WINDOW_CLAMP` proporcionales a la red simulada, ajustables en caliente. Verificado por el usuario con el test oficial de M-Lab recargado 5–6 veces a mitad de prueba, sin pérdida; el de Google no se pudo repetir (IP bloqueada temporalmente).
 6. ~~Nueva interfaz~~ (Fase 14, PR #16).
 7. ~~Primera versión oficial~~ (18/11/2026): PR #17 en `main`, etiqueta `v1.0.0` y [release de GitHub](https://github.com/jose-ponce-1/OpenNetSim/releases/tag/v1.0.0) con `OpenNetSim-1.0.0.apk` firmado (esquema v2, RSA 4096; SHA-256 del APK `25ed88b2…a17a85`). Aviso «tal cual, sin garantías» en «Acerca de», README y notas de la release. README visual (logo animado en SVG, capturas en claro y oscuro, perfiles, cómo funciona) en la rama `docs/visual-readme`.
-8. Mejoras y publicación (actualizado el 26/11/2026):
+8. Mejoras y publicación (actualizado el 10/12/2026):
    - ~~Pantalla «Licencias de código abierto»~~ (Fase 17).
    - ~~Publicación en Google Play~~: descartada el 26/11/2026 por el requisito de cuenta de Organización con D-U-N-S para `VpnService`; la distribución se centra en **GitHub Releases y F-Droid**.
-   - Preparación para F-Droid: metadatos `fastlane/metadata/android/` (`en-US` y `es-ES`), subida de versión y envío de Merge Request en `fdroiddata`.
+   - ~~Metadatos Fastlane para F-Droid (`fastlane/metadata/android/` en `en-US` y `es-ES`)~~ (Fase 18, pendiente de PR/archivado); queda subir versión (`v1.0.4`, `versionCode` 5 con `changelogs/5.txt`) y enviar el Merge Request en `fdroiddata`.
    - `targetSdk` 37: aplazado a junio de 2027 para adaptar los cambios de comportamiento de Android 17 con margen.
    - El aviso «Desliza para ver n perfiles más» y la animación de los chips reaparecen al volver a Simular desde otra sección (`ProfileChips.kt`). Aparcado por ahora; mejora prevista: limitar la animación a las primeras veces en `UiPreferences`.
 
 ---
 
 ## Punto de Retorno (Checkpoint)
-- **Últimos archivos modificados:** `buildSrc/build.gradle.kts`, `buildSrc/src/main/java/com/opennetsim/gradle/GenerateOpenSourceLicensesTask.java`, `app/build.gradle.kts`, `SupportLinks.kt`, `AboutDialog.kt`, `OpenSourceLicenses.kt`, `OpenSourceLicensesDialog.kt`, `MainScaffold.kt`, `values/themes.xml`, `values-night/themes.xml`, `values/strings.xml`, `values-es/strings.xml`, `SupportLinksTest.kt`, `OpenSourceLicensesTest.kt`, `openspec/specs/app-navigation/spec.md` y `project-state.md`.
-- **Estado General:** Fases 1–16 en `develop` y `main`; versiones 1.0.0, 1.0.1 y 1.0.2 publicadas en GitHub (etiquetas `v1.0.0`, `v1.0.1` y `v1.0.2`). Fase 17 (`add-open-source-licenses`, PR #28) integrada en `develop` y versión `1.0.3` (`versionCode` 4) preparada para llevar a `main`.
-- **Artefacto de Distribución:** releases 1.0.0, 1.0.1 y 1.0.2 en GitHub (`OpenNetSim-1.0.2.apk`, SHA-256 `be6d76a71bfd04c86727ff0053fd37c713e648563351494b3a2d70d362323ce1`); localmente, `app/build/outputs/apk/release/app-release.apk` (firmado con el keystore del usuario) y `app/build/outputs/apk/debug/app-debug.apk`.
-- **Siguiente acción inmediata:** fusionar `develop` en `main`, compilar el APK firmado `OpenNetSim-1.0.3.apk`, crear la etiqueta `v1.0.3` sobre `main` y publicar la release en GitHub; después preparar los metadatos de F-Droid (`fastlane/metadata/android/` y MR en `fdroiddata`).
+- **Últimos archivos modificados:** `fastlane/metadata/android/{en-US,es-ES}/` (textos, `changelogs/1.txt`–`4.txt`, `icon.png`, `featureGraphic.png` y capturas `phoneScreenshots/1.png`–`5.png`), `app/src/test/java/com/opennetsim/metadata/FdroidMetadataTest.kt`, `openspec/changes/add-fdroid-metadata/` y `project-state.md`.
+- **Estado General:** Fases 1–17 en `develop` y `main` (versiones 1.0.0–1.0.3 publicadas en GitHub). Fase 18 (`add-fdroid-metadata`) implementada en la rama `chore/fdroid-metadata`, pendiente de PR a `develop` y archivado.
+- **Artefacto de Distribución:** releases 1.0.0, 1.0.1, 1.0.2 y 1.0.3 en GitHub (`OpenNetSim-1.0.3.apk`, SHA-256 `d5016ec6da6708afa6bacffca17e4d0f8c755f3369dcf9b29cd88ad6629b45da`); localmente, `app/build/outputs/apk/release/app-release.apk` (firmado con el keystore del usuario) y `app/build/outputs/apk/debug/app-debug.apk`.
+- **Siguiente acción inmediata:** abrir PR de `chore/fdroid-metadata` a `develop`, archivar `add-fdroid-metadata`, preparar la release `v1.0.4` (`versionCode` 5 + `changelogs/5.txt` en `en-US` y `es-ES`), llevar `develop` a `main`, etiquetar `v1.0.4` y enviar el Merge Request a `fdroiddata`.

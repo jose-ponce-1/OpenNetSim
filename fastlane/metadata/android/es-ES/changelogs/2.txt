@@ -1,0 +1,5 @@
+- Añadido el inglés junto al español siguiendo el idioma del dispositivo.
+- Soporte de idioma por app en Android 13+ desde los ajustes del sistema.
+- El cambio de idioma con la simulación activa actualiza la interfaz y la notificación sin reiniciar el túnel.
+- Los perfiles guardados ya no pueden coincidir con nombres predefinidos en ninguno de los dos idiomas.
+- APK más ligero al filtrar traducciones no usadas de librerías.

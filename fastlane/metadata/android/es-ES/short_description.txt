@@ -1,0 +1,1 @@
+Simula redes lentas, inestables y con pérdida en Android sin root

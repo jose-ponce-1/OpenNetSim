@@ -1,0 +1,18 @@
+OpenNetSim permite a desarrolladores, equipos de QA y entusiastas de redes comprobar cómo se comportan las aplicaciones Android en conexiones lentas, inestables o con alta latencia directamente en el propio teléfono, sin permisos root ni servidores externos.
+
+Todo el modelado de tráfico se ejecuta en local mediante la API VpnService de Android y una pila L3/L4 en espacio de usuario escrita en Kotlin puro (TCP, UDP y ping ICMP real sobre IPv4 e IPv6). Activa la simulación, elige un perfil y el tráfico del dispositivo pasará por las condiciones de red configuradas en tiempo real.
+
+Funciones principales:
+- Ancho de banda asimétrico: límites independientes de bajada y subida (de 20 kbps a 50 Mbps) mediante el algoritmo Token Bucket.
+- Latencia, jitter y reordenación: retardo adicional de ida y vuelta, jitter continuo que no desordena paquetes por sí solo y porcentaje opcional de reordenación (0 % a 25 %).
+- Pérdida de paquetes: tasas separadas de subida y bajada, aleatoria o en ráfagas (modelo de Gilbert).
+- Ping ICMP real: reenviado con sockets de ping sin privilegios para sumar la degradación simulada al RTT real.
+- Perfiles predefinidos y guardados: 3G Lento, 2G / EDGE, Wi-Fi Inestable, Alta Latencia, Personalizado y tus propios perfiles guardados (guardar, eliminar y deshacer).
+- Edición exacta de parámetros: valores escritos en kbps o Mbps sin deslizadores imprecisos; los valores no válidos nunca llegan al túnel activo.
+- Telemetría en vivo: gráfica de caudal de 60 segundos frente al límite configurado, contadores de datos transferidos, descartados y retransmitidos, y estado del túnel.
+- Interfaz Material 3 bilingüe: tema claro y oscuro, disponible en español e inglés (con idioma por app en Android 13 o superior).
+
+Privacidad y licencia:
+- Procesamiento 100 % local en el dispositivo: sin servidores VPN remotos, sin analítica, sin rastreadores y sin anuncios.
+- Código abierto bajo licencia Apache 2.0, con visor sin conexión de las licencias incluidas.
+- Se ofrece «tal cual» para pruebas de red y QA, no como herramienta de privacidad o seguridad.

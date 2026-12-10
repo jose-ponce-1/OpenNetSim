@@ -1,0 +1,2 @@
+- Añadidos los metadatos Fastlane para F-Droid en español e inglés (descripciones, notas de versión, icono de 512x512, gráfico destacado de 1024x500 y capturas localizadas).
+- Añadida validación automática en tests JVM de estructura, límites de caracteres, UTF-8 sin BOM e imágenes PNG en CI.

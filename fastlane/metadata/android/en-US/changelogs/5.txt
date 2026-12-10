@@ -1,0 +1,2 @@
+- Added F-Droid Fastlane metadata in English and Spanish (descriptions, changelogs, 512x512 icon, 1024x500 feature graphic and localized phone screenshots).
+- Added automated JVM tests validating F-Droid metadata structure, character limits, UTF-8 without BOM and PNG assets in CI.

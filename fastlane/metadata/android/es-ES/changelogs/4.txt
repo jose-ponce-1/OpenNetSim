@@ -1,0 +1,3 @@
+- Añadido visor sin conexión de Licencias de código abierto en Acerca de, con todas las dependencias incluidas y el texto completo de Apache 2.0 en español e inglés.
+- Corregido el contraste del Snackbar en modo oscuro y desactivado el forzado de tema oscuro del sistema.
+- Limpieza para F-Droid: desactivado el bloque DependencyInfo para builds reproducibles y enlace de apoyo en Ko-fi siempre visible.
