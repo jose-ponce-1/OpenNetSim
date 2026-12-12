@@ -381,49 +381,53 @@
         </div>
 
         <figure class="arch-figure reveal">
-          <svg class="arch-svg" viewBox="0 0 920 260" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
+          <svg class="arch-svg" viewBox="0 0 960 276" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
             <title id="arch-svg-title">OpenNetSim bidirectional packet pipeline</title>
             <desc id="arch-svg-desc">Apps on the device send IP packets to the TUN interface (VpnService), through the Uplink engine (token bucket, delay, loss), into userspace TCP, UDP and ICMP forwarders using protected sockets to reach the Internet. Responses return through the forwarders and Downlink engine back to the TUN interface.</desc>
             <defs>
-              <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-primary"/>
+              <marker id="arrow-primary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 L 2.8 5 z" class="svg-arrow-primary"/>
               </marker>
-              <marker id="arrow-tertiary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-tertiary"/>
+              <marker id="arrow-tertiary" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1 1.5 L 9 5 L 1 8.5 L 2.8 5 z" class="svg-arrow-tertiary"/>
               </marker>
             </defs>
 
             <!-- Nodes -->
-            <rect x="16" y="92" width="144" height="76" rx="16" class="svg-node"/>
-            <text x="88" y="124" text-anchor="middle" class="svg-title" data-i18n-svg="svgApps">Device Apps</text>
-            <text x="88" y="146" text-anchor="middle" class="svg-sub">IPv4 / IPv6</text>
+            <rect x="16" y="100" width="136" height="76" rx="16" class="svg-node"/>
+            <text x="84" y="132" text-anchor="middle" class="svg-title" data-i18n-svg="svgApps">Device Apps</text>
+            <text x="84" y="154" text-anchor="middle" class="svg-sub">IPv4 / IPv6</text>
 
-            <rect x="200" y="92" width="152" height="76" rx="16" class="svg-node svg-node-accent"/>
-            <text x="276" y="124" text-anchor="middle" class="svg-title" data-i18n-svg="svgTun">TUN Interface</text>
-            <text x="276" y="146" text-anchor="middle" class="svg-sub">VpnService</text>
+            <rect x="206" y="100" width="144" height="76" rx="16" class="svg-node svg-node-accent"/>
+            <text x="278" y="132" text-anchor="middle" class="svg-title" data-i18n-svg="svgTun">TUN Interface</text>
+            <text x="278" y="154" text-anchor="middle" class="svg-sub">VpnService</text>
 
-            <rect x="396" y="24" width="176" height="80" rx="16" class="svg-node"/>
-            <text x="484" y="56" text-anchor="middle" class="svg-title" data-i18n-svg="svgUplink">Uplink Engine</text>
-            <text x="484" y="78" text-anchor="middle" class="svg-sub" data-i18n-svg="svgEngineOps">Token bucket · delay · loss</text>
+            <rect x="412" y="24" width="184" height="80" rx="16" class="svg-node"/>
+            <text x="504" y="56" text-anchor="middle" class="svg-title" data-i18n-svg="svgUplink">Uplink Engine</text>
+            <text x="504" y="78" text-anchor="middle" class="svg-sub" data-i18n-svg="svgEngineOps">Token bucket · delay · loss</text>
 
-            <rect x="396" y="156" width="176" height="80" rx="16" class="svg-node"/>
-            <text x="484" y="188" text-anchor="middle" class="svg-title" data-i18n-svg="svgDownlink">Downlink Engine</text>
-            <text x="484" y="210" text-anchor="middle" class="svg-sub" data-i18n-svg="svgEngineOps2">Token bucket · delay · loss</text>
+            <rect x="412" y="172" width="184" height="80" rx="16" class="svg-node"/>
+            <text x="504" y="204" text-anchor="middle" class="svg-title" data-i18n-svg="svgDownlink">Downlink Engine</text>
+            <text x="504" y="226" text-anchor="middle" class="svg-sub" data-i18n-svg="svgEngineOps2">Token bucket · delay · loss</text>
 
-            <rect x="616" y="92" width="154" height="76" rx="16" class="svg-node svg-node-accent"/>
-            <text x="693" y="124" text-anchor="middle" class="svg-title" data-i18n-svg="svgForwarders">Forwarders</text>
-            <text x="693" y="146" text-anchor="middle" class="svg-sub">TCP · UDP · ICMP</text>
+            <rect x="658" y="100" width="144" height="76" rx="16" class="svg-node svg-node-accent"/>
+            <text x="730" y="132" text-anchor="middle" class="svg-title" data-i18n-svg="svgForwarders">Forwarders</text>
+            <text x="730" y="154" text-anchor="middle" class="svg-sub">TCP · UDP · ICMP</text>
 
-            <rect x="808" y="92" width="96" height="76" rx="38" class="svg-node"/>
-            <text x="856" y="135" text-anchor="middle" class="svg-title" data-i18n-svg="svgInternet">Internet</text>
+            <rect x="856" y="100" width="88" height="76" rx="38" class="svg-node"/>
+            <text x="900" y="143" text-anchor="middle" class="svg-title" data-i18n-svg="svgInternet">Internet</text>
 
-            <!-- Connectors -->
-            <path d="M 160 130 L 196 130" class="svg-edge-primary" marker-end="url(#arrow-primary)" marker-start="url(#arrow-primary)"/>
-            <path d="M 352 114 C 374 114, 372 64, 392 64" class="svg-edge-tertiary" marker-end="url(#arrow-tertiary)"/>
-            <path d="M 572 64 C 594 64, 594 114, 612 114" class="svg-edge-tertiary" marker-end="url(#arrow-tertiary)"/>
-            <path d="M 616 146 C 594 146, 594 196, 576 196" class="svg-edge-primary" marker-end="url(#arrow-primary)"/>
-            <path d="M 396 196 C 374 196, 374 146, 356 146" class="svg-edge-primary" marker-end="url(#arrow-primary)"/>
-            <path d="M 770 130 L 804 130" class="svg-edge-primary" marker-end="url(#arrow-primary)" marker-start="url(#arrow-primary)"/>
+            <!-- Uplink path (top, tertiary amber, left -> right) -->
+            <path d="M 152 126 L 201 126" class="svg-edge-tertiary" marker-end="url(#arrow-tertiary)"/>
+            <path d="M 350 124 L 368 124 Q 380 124 380 112 L 380 76 Q 380 64 392 64 L 407 64" class="svg-edge-tertiary" marker-end="url(#arrow-tertiary)"/>
+            <path d="M 596 64 L 614 64 Q 626 64 626 76 L 626 112 Q 626 124 638 124 L 653 124" class="svg-edge-tertiary" marker-end="url(#arrow-tertiary)"/>
+            <path d="M 802 126 L 851 126" class="svg-edge-tertiary" marker-end="url(#arrow-tertiary)"/>
+
+            <!-- Downlink path (bottom, primary blue, right -> left) -->
+            <path d="M 856 150 L 807 150" class="svg-edge-primary" marker-end="url(#arrow-primary)"/>
+            <path d="M 658 152 L 638 152 Q 626 152 626 164 L 626 200 Q 626 212 614 212 L 601 212" class="svg-edge-primary" marker-end="url(#arrow-primary)"/>
+            <path d="M 412 212 L 392 212 Q 380 212 380 200 L 380 164 Q 380 152 368 152 L 355 152" class="svg-edge-primary" marker-end="url(#arrow-primary)"/>
+            <path d="M 206 150 L 157 150" class="svg-edge-primary" marker-end="url(#arrow-primary)"/>
           </svg>
           <figcaption data-i18n="archCaption">
             Protected sockets bypass the VPN loop so packets reach the physical Wi-Fi or cellular radio cleanly.

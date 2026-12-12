@@ -7,6 +7,11 @@
     scroll-behavior: smooth;
   }
 
+  body, header, nav, main, section, aside, footer, figure, div,
+  ul, ol, li, a, button, details, summary, pre, table, dialog, canvas {
+    box-sizing: border-box;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -1016,12 +1021,16 @@
     fill: none;
     stroke: var(--primary);
     stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .svg-edge-tertiary {
     fill: none;
     stroke: var(--tertiary);
     stroke-width: 2.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .svg-arrow-primary {
