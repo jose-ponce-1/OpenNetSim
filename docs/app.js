@@ -508,6 +508,7 @@ function setLanguage(lang, persist = true) {
 
   updateSimulatorLabels(activeProfileKey, false);
   simulator?.syncToggleText();
+  simulator?.draw();
   if (latestReleaseData) applyReleaseData(latestReleaseData);
 }
 
@@ -589,16 +590,22 @@ class NetworkSimulator {
   }
 
   refreshColors() {
+    // Canvas 2D cannot parse CSS light-dark(), so read the concrete scheme tokens directly.
+    const suffix = getEffectiveScheme() === "dark" ? "dark" : "light";
     const style = getComputedStyle(document.documentElement);
+    const tok = (name, fallback) =>
+      style.getPropertyValue(`--${name}-${suffix}`).trim() || fallback;
+
     this.colors = {
-      primary: style.getPropertyValue("--primary").trim() || "#3f5f90",
-      primaryContainer: style.getPropertyValue("--primary-container").trim() || "#d6e3ff",
-      tertiary: style.getPropertyValue("--tertiary").trim() || "#7d570e",
-      error: style.getPropertyValue("--error").trim() || "#904a43",
-      surfaceLow: style.getPropertyValue("--surface-low").trim() || "#f3f3fa",
-      onSurface: style.getPropertyValue("--on-surface").trim() || "#191c20",
-      muted: style.getPropertyValue("--on-surface-variant").trim() || "#43474e",
-      outline: style.getPropertyValue("--outline-variant").trim() || "#c4c6cf",
+      primary: tok("primary", suffix === "dark" ? "#a8c8ff" : "#3f5f90"),
+      primaryContainer: tok("primary-container", suffix === "dark" ? "#254777" : "#d6e3ff"),
+      onPrimaryContainer: tok("on-primary-container", suffix === "dark" ? "#d6e3ff" : "#254777"),
+      tertiary: tok("tertiary", suffix === "dark" ? "#f0be6d" : "#7d570e"),
+      error: tok("error", suffix === "dark" ? "#ffb4ab" : "#904a43"),
+      surfaceLow: tok("surface-low", suffix === "dark" ? "#191c20" : "#f3f3fa"),
+      onSurface: tok("on-surface", suffix === "dark" ? "#e2e2e9" : "#191c20"),
+      muted: tok("on-surface-variant", suffix === "dark" ? "#c4c6cf" : "#43474e"),
+      outline: tok("outline-variant", suffix === "dark" ? "#43474e" : "#c4c6cf"),
       pulse: style.getPropertyValue("--logo-pulse").trim() || "#00c4ff",
     };
     this.draw();
@@ -784,7 +791,7 @@ class NetworkSimulator {
 
     // Central TUN/Engine pill
     const midX = w / 2;
-    ctx.fillStyle = c.surfaceLow;
+    ctx.fillStyle = c.primaryContainer;
     ctx.strokeStyle = c.primary;
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -792,14 +799,16 @@ class NetworkSimulator {
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = c.onSurface;
-    ctx.font = "600 12px system-ui, sans-serif";
+    ctx.fillStyle = c.onPrimaryContainer;
+    ctx.font = "700 12.5px system-ui, sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(dict.canvasTun, midX, 46);
-    ctx.fillStyle = c.muted;
-    ctx.font = "500 11px ui-monospace, monospace";
+    ctx.fillStyle = c.onPrimaryContainer;
+    ctx.globalAlpha = 0.85;
+    ctx.font = "600 11px ui-monospace, monospace";
     ctx.fillText(`+${p.latencyMs}ms`, midX, 66);
+    ctx.globalAlpha = 1;
 
     // Endpoint pills
     const drawNode = (x, label) => {
