@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {}
+  </script>
+  <title>OpenNetSim — Android Network Simulator (No Root)</title>
+  <meta name="description" content="Simulate slow, flaky and lossy networks on your own Android phone. No root, no external servers — powered by Android VpnService and a pure Kotlin userspace stack.">
+  <link rel="canonical" href="https://jose-ponce-1.github.io/OpenNetSim/">
+  <link rel="icon" href="images/logo-animated.svg" type="image/svg+xml">
+  <link rel="icon" href="images/brand/icon.png" type="image/png" sizes="512x512">
+  <link rel="apple-touch-icon" href="images/brand/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenNetSim — Android Network Simulator">
+  <meta property="og:description" content="Simulate slow 3G, EDGE, flaky Wi-Fi, high latency and burst packet loss on Android without root.">
+  <meta property="og:url" content="https://jose-ponce-1.github.io/OpenNetSim/">
+  <meta property="og:image" content="https://jose-ponce-1.github.io/OpenNetSim/images/brand/og-card.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenNetSim — Android Network Simulator">
+  <meta name="twitter:description" content="Simulate slow, flaky and lossy networks on your own Android phone without root.">
+  <meta name="twitter:image" content="https://jose-ponce-1.github.io/OpenNetSim/images/brand/og-card.png">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skipToContent">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="OpenNetSim">
+        <svg class="brand-logo" viewBox="0 0 100 100" width="32" height="32" aria-hidden="true">
+          <path class="logo-frame" d="M 16,42 L 16,30 A 14,14 0 0,1 30,16 L 70,16 A 14,14 0 0,1 84,30 L 84,42" />
+          <path class="logo-frame" d="M 84,58 L 84,70 A 14,14 0 0,1 70,84 L 30,84 A 14,14 0 0,1 16,70 L 16,58" />
+          <path class="logo-pulse" d="M 12,50 L 28,54 L 41,25 L 54,77 L 66,33 L 75,50 L 88,50" />
+          <circle class="logo-dot" cx="12" cy="50" r="5.5" />
+          <circle class="logo-dot" cx="88" cy="50" r="5.5" />
+        </svg>
+        <span class="brand-name">OpenNetSim</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary" data-i18n-aria="navLabel">
+        <ul class="nav-list">
+          <li><a href="#simulator" data-i18n="navSimulator">Simulator</a></li>
+          <li><a href="#features" data-i18n="navFeatures">Features</a></li>
+          <li><a href="#screens" data-i18n="navScreens">Screens</a></li>
+          <li><a href="#install" data-i18n="navInstall">Install</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="lang-toggle" class="icon-pill" aria-label="Cambiar a español">
+          <span class="lang-code" aria-hidden="true">ES</span>
+        </button>
+
+        <button type="button" id="theme-toggle" class="icon-btn">
+          <span class="only-light theme-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+          <span class="only-light visually-hidden" data-i18n="themeToDark">Switch to dark theme</span>
+          <span class="only-dark theme-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="only-dark visually-hidden" data-i18n="themeToLight">Switch to light theme</span>
+        </button>
+
+        <a href="https://github.com/jose-ponce-1/OpenNetSim" class="icon-btn" target="_blank" rel="noopener noreferrer" aria-label="OpenNetSim on GitHub" data-i18n-aria="githubAria">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="badge-row">
+            <a href="https://github.com/jose-ponce-1/OpenNetSim/releases/latest" class="release-badge" target="_blank" rel="noopener noreferrer" data-release-link>
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span data-release-version>v1.0.4</span>
+            </a>
+            <span class="meta-pill">Android 8.0+</span>
+            <span class="meta-pill">Apache 2.0</span>
+          </div>
+
+          <h1 id="main-content" tabindex="-1" data-i18n="heroTitle">Simulate hostile networks right on your Android phone.</h1>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            Test how your apps behave on slow 3G, EDGE, flaky Wi-Fi or high-latency links. No root, no external proxy: everything runs locally via Android’s <code>VpnService</code>.
+          </p>
+
+          <div class="cta-row">
+            <a href="https://github.com/jose-ponce-1/OpenNetSim/releases/latest" class="btn btn-primary" data-apk-link>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span data-i18n="ctaDownload">Download APK</span>
+              <span class="btn-meta" data-release-size>~1.5 MB</span>
+            </a>
+            <a href="https://github.com/jose-ponce-1/OpenNetSim" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="ctaGithub">View source</span>
+            </a>
+          </div>
+
+          <ul class="trust-list" aria-label="Key highlights" data-i18n-aria="trustLabel">
+            <li data-i18n="trustNoRoot">No root or ADB</li>
+            <li data-i18n="trustStack">IPv4 / IPv6 · TCP · UDP · ICMP</li>
+            <li data-i18n="trustFoss">Free, open source &amp; ad-free</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-frame">
+            <div class="phone-bezel">
+              <img
+                src="images/screenshots/en/simulate.png"
+                alt="OpenNetSim Simulate screen running the Slow 3G profile in light mode"
+                width="720"
+                height="1600"
+                fetchpriority="high"
+                class="phone-shot only-light"
+                data-shot="simulate"
+                data-shot-theme="light"
+                data-i18n-alt="altHeroLight"
+              >
+              <img
+                src="images/screenshots/en/simulate-dark.png"
+                alt="OpenNetSim Simulate screen running the Slow 3G profile in dark mode"
+                width="720"
+                height="1600"
+                fetchpriority="high"
+                class="phone-shot only-dark"
+                data-shot="simulate-dark"
+                data-shot-theme="dark"
+                data-i18n-alt="altHeroDark"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Network Profile Preview -->
+    <section id="simulator" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="simEyebrow">Interactive preview</p>
+          <h2 data-i18n="simTitle">See each profile in motion</h2>
+          <p class="section-sub" data-i18n="simSub">
+            Pick one of OpenNetSim’s built-in profiles to visualize how the Token Bucket limiter, latency queue and packet loss shape real traffic.
+          </p>
+        </div>
+
+        <div class="sim-panel reveal">
+          <div class="sim-toolbar">
+            <div class="profile-chips" role="group" aria-label="Network profiles" data-i18n-aria="simProfilesAria">
+              <button type="button" class="chip" data-profile="slow3g" aria-pressed="true" data-i18n="profileSlow3g">Slow 3G</button>
+              <button type="button" class="chip" data-profile="edge" aria-pressed="false">2G / EDGE</button>
+              <button type="button" class="chip" data-profile="flakyWifi" aria-pressed="false" data-i18n="profileFlakyWifi">Flaky Wi-Fi</button>
+              <button type="button" class="chip" data-profile="highLatency" aria-pressed="false" data-i18n="profileHighLatency">High Latency</button>
+            </div>
+
+            <button type="button" id="sim-toggle" class="btn-subtle">
+              <span class="sim-toggle-icon" aria-hidden="true"></span>
+              <span id="sim-toggle-label" data-i18n="simPause">Pause</span>
+            </button>
+          </div>
+
+          <div class="sim-body">
+            <div class="sim-metrics">
+              <div class="metric-card">
+                <span class="metric-label" data-i18n="metricDownload">Download</span>
+                <strong class="metric-value" id="sim-down">384 kbps</strong>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label" data-i18n="metricUpload">Upload</span>
+                <strong class="metric-value" id="sim-up">128 kbps</strong>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label" data-i18n="metricLatency">Extra latency</span>
+                <strong class="metric-value metric-tertiary" id="sim-latency">+200 ms</strong>
+                <span class="metric-note" id="sim-jitter">Jitter ±40 ms</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-label" data-i18n="metricLoss">Packet loss</span>
+                <strong class="metric-value metric-error" id="sim-loss">2%</strong>
+                <span class="metric-note" id="sim-loss-note" data-i18n="metricLossEachWay">Each way</span>
+              </div>
+              <div class="metric-card metric-wide">
+                <span class="metric-label" data-i18n="metricTransfer">Est. 1 MB download</span>
+                <strong class="metric-value" id="sim-eta">~22.1 s</strong>
+                <span class="metric-note" id="sim-desc" data-i18n="descSlow3g">Weak, congested 3G mobile link.</span>
+              </div>
+            </div>
+
+            <div class="sim-stage">
+              <div class="stage-header">
+                <span class="stage-title" data-i18n="simCanvasTitle">Simulated tunnel · Token Bucket &amp; 60 s throughput</span>
+                <div class="stage-legend" aria-hidden="true">
+                  <span><i class="swatch swatch-down"></i><em data-i18n="legendDown">Down</em></span>
+                  <span><i class="swatch swatch-up"></i><em data-i18n="legendUp">Up</em></span>
+                  <span><i class="swatch swatch-drop"></i><em data-i18n="legendDrop">Drop</em></span>
+                </div>
+              </div>
+              <canvas id="sim-canvas" width="680" height="270" role="img" aria-label="Live simulation of packets flowing through OpenNetSim's uplink and downlink engines and a 60-second throughput chart against the configured limit"></canvas>
+              <p class="visually-hidden" id="sim-summary">Slow 3G profile: 384 kbps download, 128 kbps upload, +200 ms latency with ±40 ms jitter, 2% packet loss each way.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Core Features -->
+    <section id="features" class="section deferred-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="featEyebrow">Built for mobile QA &amp; devs</p>
+          <h2 data-i18n="featTitle">Realistic network degradation, zero root</h2>
+        </div>
+
+        <ul class="feature-grid">
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 data-i18n="feat1Title">Non-root VpnService</h3>
+            <p data-i18n="feat1Body">Intercepts traffic transparently on any Android 8.0+ phone using a local userspace TUN interface — no external server or root needed.</p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7l4-4 4 4M16 17l-4 4-4-4"/></svg>
+            </div>
+            <h3 data-i18n="feat2Title">Asymmetric Token Bucket</h3>
+            <p data-i18n="feat2Body">Independent download and upload bandwidth limits from 20 kbps to 50 Mbps with exact numeric input in kbps or Mbps.</p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+            </div>
+            <h3 data-i18n="feat3Title">Smooth jitter &amp; reordering</h3>
+            <p data-i18n="feat3Body">Adds extra round-trip delay and continuous jitter that preserves packet order by default, plus optional netem-style reordering (0–25%).</p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M8.5 8.5A6 6 0 0 1 18 13"/><path d="M5 12a10 10 0 0 1 5-8.5"/><circle cx="12" cy="18" r="1"/></svg>
+            </div>
+            <h3 data-i18n="feat4Title">Directional &amp; burst loss</h3>
+            <p data-i18n="feat4Body">Configure upload and download packet loss separately, either independently or in correlated bursts via a Gilbert model.</p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2 12 6 12 9 4 15 20 18 12 22 12"/></svg>
+            </div>
+            <h3 data-i18n="feat5Title">Real ICMP ping</h3>
+            <p data-i18n="feat5Body">Forwards ICMP echo to the real network via unprivileged ping sockets: RTT reflects real latency plus your rules, and offline hosts stay silent.</p>
+          </li>
+
+          <li class="feature-card reveal">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><line x1="7" y1="7" x2="7.01" y2="7"/><line x1="7" y1="17" x2="7.01" y2="17"/></svg>
+            </div>
+            <h3 data-i18n="feat6Title">Pure Kotlin L3/L4 stack</h3>
+            <p data-i18n="feat6Body">Userspace TCP (flow control, RTO &amp; reassembly), UDP and ICMP forwarders with dual-stack IPv4/IPv6 and a JVM-tested <code>:core</code> engine (&gt;90% coverage).</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. App Screens Showcase -->
+    <section id="screens" class="section deferred-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="screensEyebrow">Material 3 interface</p>
+          <h2 data-i18n="screensTitle">Three focused screens, light &amp; dark</h2>
+          <p class="section-sub" data-i18n="screensSub">
+            Designed around fast everyday testing in English and Spanish. Click any screenshot to inspect it full size.
+          </p>
+        </div>
+
+        <div class="screens-tabs reveal">
+          <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="App screens" data-i18n-aria="screensTabsAria">
+            <button type="button" role="tab" id="tab-simulate" aria-selected="true" focusgroupstart data-i18n="tabSimulate">Simulate</button>
+            <button type="button" role="tab" id="tab-parameters" aria-selected="false" data-i18n="tabParameters">Parameters</button>
+            <button type="button" role="tab" id="tab-telemetry" aria-selected="false" data-i18n="tabTelemetry">Telemetry</button>
+          </div>
+
+          <div class="tabpanels">
+            <div role="tabpanel" id="panel-simulate" aria-labelledby="tab-simulate" tabindex="0">
+              <div class="screen-card">
+                <button type="button" class="shot-trigger" data-lightbox-shot="simulate" aria-label="Inspect Simulate screenshot full size" data-i18n-aria="inspectSimulate">
+                  <img src="images/screenshots/en/simulate.png" alt="Simulate screen showing active Slow 3G tunnel and profile chips" width="720" height="1600" loading="lazy" class="screen-img only-light" data-shot="simulate" data-shot-theme="light" data-i18n-alt="altScreenSimLight">
+                  <img src="images/screenshots/en/simulate-dark.png" alt="Simulate screen in dark mode showing active Slow 3G tunnel" width="720" height="1600" loading="lazy" class="screen-img only-dark" data-shot="simulate-dark" data-shot-theme="dark" data-i18n-alt="altScreenSimDark">
+                  <span class="zoom-hint" aria-hidden="true" data-i18n="zoomHint">Expand</span>
+                </button>
+                <div class="screen-copy">
+                  <h3 data-i18n="screenSimTitle">One-tap simulation &amp; saved profiles</h3>
+                  <p data-i18n="screenSimLead">Turn traffic shaping on or off in one tap, monitor active elapsed time and tunnel stack (IPv4/IPv6, MTU), and switch profiles live without restarting the VPN.</p>
+                  <ul class="bullet-list">
+                    <li data-i18n="screenSimB1">Four built-in network presets ready out of the box.</li>
+                    <li data-i18n="screenSimB2">Save, reuse and delete your own custom profiles with undo.</li>
+                    <li data-i18n="screenSimB3">Clear summary cards of applied bandwidth, latency and round-trip loss.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-parameters" aria-labelledby="tab-parameters" hidden="until-found">
+              <div class="screen-card">
+                <button type="button" class="shot-trigger" data-lightbox-shot="parameters" aria-label="Inspect Parameters screenshot full size" data-i18n-aria="inspectParameters">
+                  <img src="images/screenshots/en/parameters.png" alt="Parameters screen with exact numeric inputs for bandwidth, latency, jitter and packet loss" width="720" height="1600" loading="lazy" class="screen-img" data-shot="parameters" data-shot-theme="any" data-i18n-alt="altScreenParam">
+                  <span class="zoom-hint" aria-hidden="true" data-i18n="zoomHint">Expand</span>
+                </button>
+                <div class="screen-copy">
+                  <h3 data-i18n="screenParamTitle">Exact numeric control, zero guesswork</h3>
+                  <p data-i18n="screenParamLead">Type precise values instead of fighting imprecise sliders. Bandwidth supports kbps and Mbps with automatic unit memory.</p>
+                  <ul class="bullet-list">
+                    <li data-i18n="screenParamB1">Validation keeps invalid values from ever reaching the active tunnel.</li>
+                    <li data-i18n="screenParamB2">Separate upload/download loss, burst length (Gilbert) and reordering %.</li>
+                    <li data-i18n="screenParamB3">Reset back to the base profile in one tap — with Undo.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div role="tabpanel" id="panel-telemetry" aria-labelledby="tab-telemetry" hidden="until-found">
+              <div class="screen-card">
+                <button type="button" class="shot-trigger" data-lightbox-shot="telemetry" aria-label="Inspect Telemetry screenshot full size" data-i18n-aria="inspectTelemetry">
+                  <img src="images/screenshots/en/telemetry.png" alt="Telemetry screen with live 60-second throughput graph and transferred, dropped and retransmitted counters" width="720" height="1600" loading="lazy" class="screen-img only-light" data-shot="telemetry" data-shot-theme="light" data-i18n-alt="altScreenTelLight">
+                  <img src="images/screenshots/en/telemetry-dark.png" alt="Telemetry screen in dark mode showing throughput pinned to the 384 kbps Slow 3G limit" width="720" height="1600" loading="lazy" class="screen-img only-dark" data-shot="telemetry-dark" data-shot-theme="dark" data-i18n-alt="altScreenTelDark">
+                  <span class="zoom-hint" aria-hidden="true" data-i18n="zoomHint">Expand</span>
+                </button>
+                <div class="screen-copy">
+                  <h3 data-i18n="screenTelTitle">Live 60-second throughput telemetry</h3>
+                  <p data-i18n="screenTelLead">Verify that throttling matches your target right on the device: watch real goodput against the configured ceiling line.</p>
+                  <ul class="bullet-list">
+                    <li data-i18n="screenTelB1">Filter chart by Download, Upload, or Both directions.</li>
+                    <li data-i18n="screenTelB2">Real-time transferred, dropped packets, retransmitted bytes and uptime counters.</li>
+                    <li data-i18n="screenTelB3">Quick stop button and live VPN IPv4/IPv6 tunnel status.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Architecture & Built-in Profiles -->
+    <section id="architecture" class="section deferred-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="archEyebrow">Under the hood</p>
+          <h2 data-i18n="archTitle">How packets flow through OpenNetSim</h2>
+          <p class="section-sub" data-i18n="archSub">
+            Android’s <code>VpnService</code> routes packets into a local TUN interface. The pure Kotlin <code>:core</code> engine shapes uplink and downlink traffic independently before protected sockets reach the real network.
+          </p>
+        </div>
+
+        <figure class="arch-figure reveal">
+          <svg class="arch-svg" viewBox="0 0 920 260" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
+            <title id="arch-svg-title">OpenNetSim bidirectional packet pipeline</title>
+            <desc id="arch-svg-desc">Apps on the device send IP packets to the TUN interface (VpnService), through the Uplink engine (token bucket, delay, loss), into userspace TCP, UDP and ICMP forwarders using protected sockets to reach the Internet. Responses return through the forwarders and Downlink engine back to the TUN interface.</desc>
+            <defs>
+              <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-primary"/>
+              </marker>
+              <marker id="arrow-tertiary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" class="svg-arrow-tertiary"/>
+              </marker>
+            </defs>
+
+            <!-- Nodes -->
+            <rect x="16" y="92" width="144" height="76" rx="16" class="svg-node"/>
+            <text x="88" y="124" text-anchor="middle" class="svg-title" data-i18n-svg="svgApps">Device Apps</text>
+            <text x="88" y="146" text-anchor="middle" class="svg-sub">IPv4 / IPv6</text>
+
+            <rect x="200" y="92" width="152" height="76" rx="16" class="svg-node svg-node-accent"/>
+            <text x="276" y="124" text-anchor="middle" class="svg-title" data-i18n-svg="svgTun">TUN Interface</text>
+            <text x="276" y="146" text-anchor="middle" class="svg-sub">VpnService</text>
+
+            <rect x="396" y="24" width="176" height="80" rx="16" class="svg-node"/>
+            <text x="484" y="56" text-anchor="middle" class="svg-title" data-i18n-svg="svgUplink">Uplink Engine</text>
+            <text x="484" y="78" text-anchor="middle" class="svg-sub" data-i18n-svg="svgEngineOps">Token bucket · delay · loss</text>
+
+            <rect x="396" y="156" width="176" height="80" rx="16" class="svg-node"/>
+            <text x="484" y="188" text-anchor="middle" class="svg-title" data-i18n-svg="svgDownlink">Downlink Engine</text>
+            <text x="484" y="210" text-anchor="middle" class="svg-sub" data-i18n-svg="svgEngineOps2">Token bucket · delay · loss</text>
+
+            <rect x="616" y="92" width="154" height="76" rx="16" class="svg-node svg-node-accent"/>
+            <text x="693" y="124" text-anchor="middle" class="svg-title" data-i18n-svg="svgForwarders">Forwarders</text>
+            <text x="693" y="146" text-anchor="middle" class="svg-sub">TCP · UDP · ICMP</text>
+
+            <rect x="808" y="92" width="96" height="76" rx="38" class="svg-node"/>
+            <text x="856" y="135" text-anchor="middle" class="svg-title" data-i18n-svg="svgInternet">Internet</text>
+
+            <!-- Connectors -->
+            <path d="M 160 130 L 196 130" class="svg-edge-primary" marker-end="url(#arrow-primary)" marker-start="url(#arrow-primary)"/>
+            <path d="M 352 114 C 374 114, 372 64, 392 64" class="svg-edge-tertiary" marker-end="url(#arrow-tertiary)"/>
+            <path d="M 572 64 C 594 64, 594 114, 612 114" class="svg-edge-tertiary" marker-end="url(#arrow-tertiary)"/>
+            <path d="M 616 146 C 594 146, 594 196, 576 196" class="svg-edge-primary" marker-end="url(#arrow-primary)"/>
+            <path d="M 396 196 C 374 196, 374 146, 356 146" class="svg-edge-primary" marker-end="url(#arrow-primary)"/>
+            <path d="M 770 130 L 804 130" class="svg-edge-primary" marker-end="url(#arrow-primary)" marker-start="url(#arrow-primary)"/>
+          </svg>
+          <figcaption data-i18n="archCaption">
+            Protected sockets bypass the VPN loop so packets reach the physical Wi-Fi or cellular radio cleanly.
+          </figcaption>
+        </figure>
+
+        <div class="table-block reveal">
+          <div tabindex="0" role="region" aria-labelledby="profiles-caption" class="table-wrapper">
+            <table id="profiles-table" class="profiles-table">
+              <caption id="profiles-caption" data-i18n="tableCaption">Built-in connection profiles</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="colProfile">Profile</th>
+                  <th scope="col" data-i18n="colDown">Download</th>
+                  <th scope="col" data-i18n="colUp">Upload</th>
+                  <th scope="col" data-i18n="colLatency">Extra latency</th>
+                  <th scope="col" data-i18n="colJitter">Jitter</th>
+                  <th scope="col" data-i18n="colLoss">Loss (each way)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="profileSlow3g">Slow 3G</th>
+                  <td>384 kbps</td>
+                  <td>128 kbps</td>
+                  <td>+200 ms</td>
+                  <td>±40 ms</td>
+                  <td>2%</td>
+                </tr>
+                <tr>
+                  <th scope="row">2G / EDGE</th>
+                  <td>128 kbps</td>
+                  <td>48 kbps</td>
+                  <td>+400 ms</td>
+                  <td>±80 ms</td>
+                  <td>5%</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="profileFlakyWifi">Flaky Wi-Fi</th>
+                  <td>5 Mbps</td>
+                  <td>2 Mbps</td>
+                  <td>+120 ms</td>
+                  <td>±60 ms</td>
+                  <td>8%</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="profileHighLatency">High Latency</th>
+                  <td>10 Mbps</td>
+                  <td>2 Mbps</td>
+                  <td>+600 ms</td>
+                  <td>±20 ms</td>
+                  <td>0%</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="profileCustom">Custom</th>
+                  <td colspan="5" class="custom-cell" data-i18n="profileCustomValues">20 kbps – 50 Mbps · up to 3000 ms · burst loss &amp; reordering · saveable</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Install & Verify -->
+    <section id="install" class="section deferred-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow" data-i18n="installEyebrow">Get started</p>
+          <h2 data-i18n="installTitle">Install in under a minute</h2>
+          <p class="section-sub" data-i18n="installSub">
+            Requires Android 8.0 (API 26) or newer. Signed APKs are published directly on GitHub Releases, with F-Droid inclusion in progress.
+          </p>
+        </div>
+
+        <div class="install-grid reveal">
+          <ol class="steps-list">
+            <li>
+              <span class="step-num" aria-hidden="true">1</span>
+              <div>
+                <h3 data-i18n="step1Title">Download the signed APK</h3>
+                <p data-i18n="step1Body">Grab the latest release directly from GitHub Releases (~1.5 MB, R8-shrunk, no tracking).</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">2</span>
+              <div>
+                <h3 data-i18n="step2Title">Install &amp; allow VPN permission</h3>
+                <p data-i18n="step2Body">Open the APK on your device and grant Android’s standard VPN consent on first launch.</p>
+              </div>
+            </li>
+            <li>
+              <span class="step-num" aria-hidden="true">3</span>
+              <div>
+                <h3 data-i18n="step3Title">Pick a profile &amp; toggle ON</h3>
+                <p data-i18n="step3Body">The tunnel only runs when you enable it. Switch profiles or tweak values live anytime.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="download-card" aria-label="Download release" data-i18n-aria="downloadCardAria">
+            <div class="download-meta">
+              <span class="release-tag" data-release-version>v1.0.4</span>
+              <span class="release-date" data-release-date>Android 8.0+</span>
+            </div>
+            <h3 data-i18n="downloadCardTitle">Latest stable release</h3>
+            <p class="download-desc" data-i18n="downloadCardDesc">
+              Signed with APK Signature Scheme v2 (RSA 4096). Reproducible-build metadata submitted to F-Droid.
+            </p>
+            <div class="download-actions">
+              <a href="https://github.com/jose-ponce-1/OpenNetSim/releases/latest" class="btn btn-primary btn-full" data-apk-link>
+                <span data-i18n="ctaDownloadApk">Download OpenNetSim APK</span>
+              </a>
+              <div class="secondary-links">
+                <a href="https://github.com/jose-ponce-1/OpenNetSim/releases" target="_blank" rel="noopener noreferrer" data-i18n="allReleases">All releases</a>
+                <a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/61608" target="_blank" rel="noopener noreferrer" data-i18n="fdroidStatus">F-Droid MR</a>
+                <a href="https://ko-fi.com/joseponce" target="_blank" rel="noopener noreferrer" data-i18n="supportKofi">Support on Ko-fi</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <details class="verify-box reveal">
+          <summary data-i18n="verifySummary">Verify the APK signing certificate (SHA-256)</summary>
+          <div class="verify-content">
+            <p data-i18n="verifyIntro">
+              Release APKs are signed with an RSA 4096 key (Scheme v2). Check the downloaded APK with <code>apksigner</code> from the Android SDK build tools:
+            </p>
+            <div class="code-row">
+              <pre role="region" aria-label="apksigner verification command" tabindex="0"><code id="apksigner-cmd">apksigner verify --print-certs OpenNetSim-1.0.4.apk</code></pre>
+              <button type="button" class="copy-btn" data-copy-target="apksigner-cmd" data-i18n="copyBtn">Copy</button>
+            </div>
+            <p class="fingerprint-label" data-i18n="verifyFingerprintLabel">Expected certificate SHA-256 digest:</p>
+            <div class="code-row">
+              <pre role="region" aria-label="Expected SHA-256 certificate digest" tabindex="0"><code id="cert-sha256">5234b875b3fb5c6d887887b1447a7509df8979b9a5d1fc8772a2fe4ea26069aa</code></pre>
+              <button type="button" class="copy-btn" data-copy-target="cert-sha256" data-i18n="copyBtn">Copy</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-title">OpenNetSim · <span data-i18n="footerLicense">Apache License 2.0</span></p>
+        <p class="footer-disclaimer" data-i18n="footerDisclaimer">
+          Provided “as is”, without warranty of any kind. Intended for network testing, not as a security or privacy VPN.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/jose-ponce-1/OpenNetSim" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/jose-ponce-1/OpenNetSim/releases" target="_blank" rel="noopener noreferrer" data-i18n="footerReleases">Releases</a>
+        <a href="https://github.com/jose-ponce-1/OpenNetSim/issues" target="_blank" rel="noopener noreferrer" data-i18n="footerIssues">Issues</a>
+        <a href="https://ko-fi.com/joseponce" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      </div>
+      <p class="footer-author">
+        <span data-i18n="footerMadeBy">Made with ♥ by</span>
+        <a href="https://github.com/jose-ponce-1" target="_blank" rel="noopener noreferrer">Jose Ponce</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Native Modal Lightbox -->
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-bar">
+        <h2 id="lightbox-title">Simulate</h2>
+        <button type="button" id="lightbox-close" class="icon-btn" aria-label="Close preview" data-i18n-aria="lightboxClose">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="images/screenshots/en/simulate.png" alt="" width="720" height="1600">
+      </div>
+    </div>
+  </dialog>
+
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
