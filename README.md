@@ -20,6 +20,8 @@
 
 <p align="center">
   <a href="https://github.com/jose-ponce-1/OpenNetSim/releases/latest"><b>⬇️ Download the latest APK</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://jose-ponce-1.github.io/OpenNetSim/"><b>🌐 Visit the website</b></a>
 </p>
 
 <p align="center">
