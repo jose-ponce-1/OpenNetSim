@@ -114,8 +114,22 @@ const I18N = {
     feat6Body: "Userspace TCP (flow control, RTO & reassembly), UDP and ICMP forwarders with dual-stack IPv4/IPv6 and a JVM-tested <code>:core</code> engine (>90% coverage).",
     screensEyebrow: "Material 3 interface",
     screensTitle: "Three focused screens, light & dark",
-    screensSub: "Designed around fast everyday testing in English and Spanish. Click any screenshot to inspect it full size.",
+    screensSub: "Designed around fast everyday testing in English and Spanish. Swipe, use arrows or pick a tab — click any screenshot to inspect it full size.",
     screensTabsAria: "App screens",
+    carouselRoleDesc: "carousel",
+    slideRoleDesc: "slide",
+    chooseScreenAria: "Choose a screen",
+    carouselPrev: "Previous screen",
+    carouselNext: "Next screen",
+    carouselSlidesAria: "App screenshots",
+    carouselMarkersAria: "Slide indicators",
+    slide1Aria: "1 of 3: Simulate",
+    slide2Aria: "2 of 3: Parameters",
+    slide3Aria: "3 of 3: Telemetry",
+    marker1Aria: "Go to Simulate screen",
+    marker2Aria: "Go to Parameters screen",
+    marker3Aria: "Go to Telemetry screen",
+    announceSlide: (idx, total, title) => `Slide ${idx} of ${total}: ${title}.`,
     tabSimulate: "Simulate",
     tabParameters: "Parameters",
     tabTelemetry: "Telemetry",
@@ -263,8 +277,22 @@ const I18N = {
     feat6Body: "Reenviadores TCP (control de flujo, RTO y reensamblado), UDP e ICMP con doble pila IPv4/IPv6 y motor <code>:core</code> probado en JVM (>90 % cobertura).",
     screensEyebrow: "Interfaz Material 3",
     screensTitle: "Tres secciones claras, en claro y oscuro",
-    screensSub: "Diseñada para pruebas rápidas del día a día en español e inglés. Pulsa en cualquier captura para ampliarla.",
+    screensSub: "Diseñada para pruebas rápidas del día a día en español e inglés. Desliza, usa las flechas o elige una pestaña; pulsa en cualquier captura para ampliarla.",
     screensTabsAria: "Pantallas de la aplicación",
+    carouselRoleDesc: "carrusel",
+    slideRoleDesc: "diapositiva",
+    chooseScreenAria: "Elegir pantalla",
+    carouselPrev: "Pantalla anterior",
+    carouselNext: "Pantalla siguiente",
+    carouselSlidesAria: "Capturas de la aplicación",
+    carouselMarkersAria: "Indicadores de pantalla",
+    slide1Aria: "1 de 3: Simular",
+    slide2Aria: "2 de 3: Parámetros",
+    slide3Aria: "3 de 3: Telemetría",
+    marker1Aria: "Ir a la pantalla Simular",
+    marker2Aria: "Ir a la pantalla Parámetros",
+    marker3Aria: "Ir a la pantalla Telemetría",
+    announceSlide: (idx, total, title) => `Pantalla ${idx} de ${total}: ${title}.`,
     tabSimulate: "Simular",
     tabParameters: "Parámetros",
     tabTelemetry: "Telemetría",
@@ -476,6 +504,11 @@ function setLanguage(lang, persist = true) {
     if (dict[key]) el.setAttribute("aria-label", dict[key]);
   });
 
+  document.querySelectorAll("[data-i18n-roledesc]").forEach((el) => {
+    const key = el.dataset.i18nRoledesc;
+    if (dict[key]) el.setAttribute("aria-roledescription", dict[key]);
+  });
+
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
     const key = el.dataset.i18nAlt;
     if (dict[key]) el.setAttribute("alt", dict[key]);
@@ -566,7 +599,8 @@ class NetworkSimulator {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    this.userPaused = this.reducedMotion.matches;
+    // Active by default so the live simulation is immediately visible; Pause button always available.
+    this.userPaused = false;
     this.inView = true;
     this.rafId = null;
     this.lastTime = 0;
@@ -702,12 +736,14 @@ class NetworkSimulator {
   }
 
   step(dt) {
+    const motionScale = this.reducedMotion.matches ? 0.55 : 1;
+    const scaledDt = dt * motionScale;
     const p = PROFILES[activeProfileKey];
     const rateFactor = Math.min(1, Math.log10(p.downKbps / 40) / 2.4);
     const spawnInterval = 0.58 - rateFactor * 0.36;
     const baseSpeed = Math.max(0.14, 0.56 - (p.latencyMs / 1200));
 
-    this.spawnTimer += dt;
+    this.spawnTimer += scaledDt;
     if (this.spawnTimer >= spawnInterval) {
       this.spawnTimer = 0;
       const dir = Math.random() < 0.62 ? -1 : 1; // more downlink traffic
@@ -726,9 +762,9 @@ class NetworkSimulator {
 
     for (const pkt of this.packets) {
       if (pkt.dropped) {
-        pkt.fade -= dt * 2.2;
+        pkt.fade -= scaledDt * 2.2;
       } else {
-        pkt.x += pkt.dir * pkt.speed * dt;
+        pkt.x += pkt.dir * pkt.speed * scaledDt;
         if (pkt.dropAt !== null) {
           const hit = pkt.dir === 1 ? pkt.x >= pkt.dropAt : pkt.x <= pkt.dropAt;
           if (hit) pkt.dropped = true;
@@ -737,7 +773,7 @@ class NetworkSimulator {
     }
     this.packets = this.packets.filter((pkt) => pkt.fade > 0 && pkt.x > 0.03 && pkt.x < 0.97);
 
-    this.chartTimer += dt;
+    this.chartTimer += scaledDt;
     if (this.chartTimer >= 0.22) {
       this.chartTimer = 0;
       const dropHit = this.packets.some((pkt) => pkt.dropped && pkt.fade > 0.65);
@@ -939,53 +975,137 @@ document.querySelectorAll(".chip[data-profile]").forEach((btn) => {
   });
 });
 
-/* ---------- 4. Accessible Tabs (with keyboard arrows & beforematch) ---------- */
-const tablist = document.querySelector('[role="tablist"]');
-const tabs = Array.from(tablist?.querySelectorAll('[role="tab"]') ?? []);
-const panels = tabs.map((tab) =>
-  document.querySelector(`[role="tabpanel"][aria-labelledby="${tab.id}"]`)
-);
+/* ---------- 4. Screens Scroll-Snap Carousel synced with 3 tabs & markers ---------- */
+const carouselTrack = document.getElementById("screens-track");
+const carouselSlides = Array.from(carouselTrack?.querySelectorAll(".carousel-slide") ?? []);
+const screenTabs = Array.from(document.querySelectorAll(".screen-tab[data-slide-to]"));
+const screenMarkers = Array.from(document.querySelectorAll(".marker-btn[data-slide-to]"));
+const carouselCounter = document.getElementById("carousel-counter");
 
-function selectTab(targetTab, focusTab = false) {
-  tabs.forEach((tab, idx) => {
-    const isSelected = tab === targetTab;
-    tab.setAttribute("aria-selected", String(isSelected));
-    tab.tabIndex = isSelected ? 0 : -1;
-    tab.toggleAttribute("focusgroupstart", isSelected);
+let activeSlideIdx = 0;
+let settledSlideIdx = 0;
+let pendingSlideIdx = null;
+let scrollRaf = null;
+let scrollEndTimer = null;
 
-    const panel = panels[idx];
-    if (panel) {
-      if (isSelected) {
-        panel.removeAttribute("hidden");
-        panel.tabIndex = 0;
-      } else {
-        panel.setAttribute("hidden", "until-found");
-        panel.removeAttribute("tabindex");
-      }
-    }
+function setActiveSlideUI(index) {
+  if (index === activeSlideIdx && carouselCounter?.textContent === `${index + 1} / ${carouselSlides.length}`) {
+    return;
+  }
+  activeSlideIdx = index;
+  screenTabs.forEach((btn, idx) => {
+    if (idx === index) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
   });
-  if (focusTab) {
-    targetTab.focus();
-    targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  screenMarkers.forEach((btn, idx) => {
+    if (idx === index) btn.setAttribute("aria-current", "true");
+    else btn.removeAttribute("aria-current");
+  });
+  if (carouselCounter) {
+    carouselCounter.textContent = `${index + 1} / ${carouselSlides.length}`;
   }
 }
 
-tabs.forEach((tab, idx) => {
-  tab.tabIndex = tab.getAttribute("aria-selected") === "true" ? 0 : -1;
-  tab.addEventListener("click", () => selectTab(tab, false));
-  tab.addEventListener("keydown", (event) => {
-    let nextIdx = null;
-    if (event.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
-    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
-    else if (event.key === "Home") nextIdx = 0;
-    else if (event.key === "End") nextIdx = tabs.length - 1;
-    if (nextIdx !== null) {
-      event.preventDefault();
-      selectTab(tabs[nextIdx], true);
+function getNearestSlideIndex() {
+  if (!carouselTrack || !carouselSlides.length) return 0;
+  const trackCenter = carouselTrack.scrollLeft + carouselTrack.clientWidth / 2;
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  carouselSlides.forEach((slide, idx) => {
+    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+    const dist = Math.abs(slideCenter - trackCenter);
+    if (dist < bestDist) {
+      bestDist = dist;
+      bestIdx = idx;
     }
   });
+  return bestIdx;
+}
 
-  panels[idx]?.addEventListener("beforematch", () => selectTab(tab, false));
+function scrollToSlide(index, announceAfter = true) {
+  if (!carouselTrack || !carouselSlides.length) return;
+  const total = carouselSlides.length;
+  const normalized = ((index % total) + total) % total;
+  const targetSlide = carouselSlides[normalized];
+  pendingSlideIdx = normalized;
+  setActiveSlideUI(normalized);
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  carouselTrack.scrollTo({
+    left: targetSlide.offsetLeft,
+    behavior: reduced ? "instant" : "smooth",
+  });
+
+  if (reduced && announceAfter && normalized !== settledSlideIdx) {
+    settledSlideIdx = normalized;
+    pendingSlideIdx = null;
+    announceSlide(normalized);
+  }
+}
+
+function announceSlide(index) {
+  const dict = I18N[currentLang];
+  const titles = [dict.tabSimulate, dict.tabParameters, dict.tabTelemetry];
+  announce(dict.announceSlide(index + 1, carouselSlides.length, titles[index] || ""));
+}
+
+function handleCarouselSettled() {
+  const nearest = getNearestSlideIndex();
+  pendingSlideIdx = null;
+  setActiveSlideUI(nearest);
+  if (nearest !== settledSlideIdx) {
+    settledSlideIdx = nearest;
+    announceSlide(nearest);
+  }
+}
+
+if (carouselTrack) {
+  carouselTrack.addEventListener("scroll", () => {
+    if (pendingSlideIdx === null && scrollRaf === null) {
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = null;
+        setActiveSlideUI(getNearestSlideIndex());
+      });
+    }
+    if (!("onscrollend" in window)) {
+      clearTimeout(scrollEndTimer);
+      scrollEndTimer = setTimeout(handleCarouselSettled, 140);
+    }
+  }, { passive: true });
+
+  if ("onscrollend" in window) {
+    carouselTrack.addEventListener("scrollend", handleCarouselSettled);
+  }
+}
+
+document.querySelectorAll("[data-slide-to]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const idx = Number(btn.dataset.slideTo);
+    if (!Number.isNaN(idx)) scrollToSlide(idx);
+  });
+});
+
+document.querySelectorAll("[data-carousel-dir]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const base = pendingSlideIdx ?? getNearestSlideIndex();
+    const delta = btn.dataset.carouselDir === "next" ? 1 : -1;
+    scrollToSlide(base + delta);
+  });
+});
+
+screenTabs.forEach((tab, idx) => {
+  tab.addEventListener("keydown", (event) => {
+    let nextIdx = null;
+    if (event.key === "ArrowRight") nextIdx = (idx + 1) % screenTabs.length;
+    else if (event.key === "ArrowLeft") nextIdx = (idx - 1 + screenTabs.length) % screenTabs.length;
+    else if (event.key === "Home") nextIdx = 0;
+    else if (event.key === "End") nextIdx = screenTabs.length - 1;
+    if (nextIdx !== null) {
+      event.preventDefault();
+      screenTabs[nextIdx].focus();
+      scrollToSlide(nextIdx);
+    }
+  });
 });
 
 /* ---------- 5. Native Dialog Lightbox (with closedby & top-layer exit fallbacks) ---------- */

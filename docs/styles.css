@@ -39,52 +39,52 @@
 
 @layer tokens {
   :root {
-    /* Official OpenNetSim Material 3 palette (Color.kt, seed #3F5F90) */
-    --primary-light: #3f5f90;
-    --primary-dark: #a8c8ff;
+    /* Official OpenNetSim Material 3 palette (seed #3F5F90) tuned +8% contrast for web legibility */
+    --primary-light: #325282;
+    --primary-dark: #b6d1ff;
     --on-primary-light: #ffffff;
-    --on-primary-dark: #06305f;
-    --primary-container-light: #d6e3ff;
-    --primary-container-dark: #254777;
-    --on-primary-container-light: #254777;
-    --on-primary-container-dark: #d6e3ff;
+    --on-primary-dark: #04254c;
+    --primary-container-light: #cfdeff;
+    --primary-container-dark: #284c80;
+    --on-primary-container-light: #1a3a68;
+    --on-primary-container-dark: #e2ebff;
 
-    --secondary-light: #535f70;
-    --secondary-dark: #bbc7db;
-    --secondary-container-light: #d7e3f7;
-    --secondary-container-dark: #3b4858;
-    --on-secondary-container-light: #101c2b;
-    --on-secondary-container-dark: #d7e3f7;
+    --secondary-light: #465364;
+    --secondary-dark: #c5d1e5;
+    --secondary-container-light: #cfdcf2;
+    --secondary-container-dark: #3d4b5e;
+    --on-secondary-container-light: #0d1826;
+    --on-secondary-container-dark: #e2ebfa;
 
-    --tertiary-light: #7d570e;
-    --tertiary-dark: #f0be6d;
-    --tertiary-container-light: #ffdead;
-    --tertiary-container-dark: #604100;
+    --tertiary-light: #6d4a09;
+    --tertiary-dark: #f6c978;
+    --tertiary-container-light: #ffd799;
+    --tertiary-container-dark: #684705;
 
-    --error-light: #904a43;
-    --error-dark: #ffb4ab;
-    --error-container-light: #ffdad5;
-    --error-container-dark: #73342d;
+    --error-light: #813e37;
+    --error-dark: #ffc0b8;
+    --error-container-light: #ffd2cc;
+    --error-container-dark: #7a3730;
 
-    --surface-light: #f9f9ff;
-    --surface-dark: #111318;
+    --surface-light: #f4f6fb;
+    --surface-dark: #0c0e13;
     --surface-lowest-light: #ffffff;
-    --surface-lowest-dark: #0c0e13;
-    --surface-low-light: #f3f3fa;
-    --surface-low-dark: #191c20;
-    --surface-container-light: #ededf4;
-    --surface-container-dark: #1d2024;
-    --surface-high-light: #e7e8ee;
-    --surface-high-dark: #282a2f;
+    --surface-lowest-dark: #080a0e;
+    --surface-low-light: #eaedf6;
+    --surface-low-dark: #151820;
+    --surface-container-light: #dfe4f0;
+    --surface-container-dark: #1d212b;
+    --surface-high-light: #d5dce9;
+    --surface-high-dark: #272c38;
 
-    --on-surface-light: #191c20;
-    --on-surface-dark: #e2e2e9;
-    --on-surface-variant-light: #43474e;
-    --on-surface-variant-dark: #c4c6cf;
-    --outline-light: #74777f;
-    --outline-dark: #8e9099;
-    --outline-variant-light: #c4c6cf;
-    --outline-variant-dark: #43474e;
+    --on-surface-light: #101319;
+    --on-surface-dark: #f0f2f8;
+    --on-surface-variant-light: #313742;
+    --on-surface-variant-dark: #d1d6e2;
+    --outline-light: #5c626e;
+    --outline-dark: #9ea4b2;
+    --outline-variant-light: #adb4c4;
+    --outline-variant-dark: #525968;
 
     /* Logo-only brand strokes (reserved for logo & live packet signal) */
     --logo-frame: #0067c6;
@@ -112,9 +112,9 @@
     --on-surface-variant: var(--on-surface-variant-light);
     --outline: var(--outline-light);
     --outline-variant: var(--outline-variant-light);
-    --grid-line: rgb(63 95 144 / 0.06);
-    --shadow-soft: 0 18px 44px rgb(25 28 32 / 0.1);
-    --header-bg: rgb(249 249 255 / 0.84);
+    --grid-line: rgb(50 82 130 / 0.09);
+    --shadow-soft: 0 18px 42px rgb(16 19 25 / 0.13);
+    --header-bg: rgb(244 246 251 / 0.88);
 
     @media (prefers-color-scheme: dark) {
       --primary: var(--primary-dark);
@@ -137,9 +137,9 @@
       --on-surface-variant: var(--on-surface-variant-dark);
       --outline: var(--outline-dark);
       --outline-variant: var(--outline-variant-dark);
-      --grid-line: rgb(168 200 255 / 0.06);
-      --shadow-soft: 0 22px 52px rgb(0 0 0 / 0.42);
-      --header-bg: rgb(17 19 24 / 0.84);
+      --grid-line: rgb(182 209 255 / 0.085);
+      --shadow-soft: 0 22px 52px rgb(0 0 0 / 0.55);
+      --header-bg: rgb(12 14 19 / 0.88);
     }
 
     @supports (color: light-dark(white, black)) {
@@ -163,9 +163,9 @@
       --on-surface-variant: light-dark(var(--on-surface-variant-light), var(--on-surface-variant-dark));
       --outline: light-dark(var(--outline-light), var(--outline-dark));
       --outline-variant: light-dark(var(--outline-variant-light), var(--outline-variant-dark));
-      --grid-line: light-dark(rgb(63 95 144 / 0.06), rgb(168 200 255 / 0.06));
-      --shadow-soft: light-dark(0 18px 44px rgb(25 28 32 / 0.1), 0 22px 52px rgb(0 0 0 / 0.45));
-      --header-bg: light-dark(rgb(249 249 255 / 0.84), rgb(17 19 24 / 0.84));
+      --grid-line: light-dark(rgb(50 82 130 / 0.09), rgb(182 209 255 / 0.085));
+      --shadow-soft: light-dark(0 18px 42px rgb(16 19 25 / 0.13), 0 22px 52px rgb(0 0 0 / 0.55));
+      --header-bg: light-dark(rgb(244 246 251 / 0.88), rgb(12 14 19 / 0.88));
     }
 
     --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -839,17 +839,25 @@
     margin-block-end: 0.25rem;
   }
 
-  /* Screens Showcase (Accessible Tabs) */
+  /* Screens Showcase (Carousel synced with 3 tabs) */
+  .screens-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    border-block-end: 1px solid var(--outline-variant);
+    margin-block-end: 1.35rem;
+  }
+
   .tablist {
     display: flex;
     gap: 0.25rem;
     overflow-x: auto;
-    border-block-end: 1px solid var(--outline-variant);
-    margin-block-end: 1.5rem;
     scroll-snap-type: inline proximity;
   }
 
-  .tablist [role="tab"] {
+  .screen-tab {
     position: relative;
     flex: none;
     scroll-snap-align: start;
@@ -861,14 +869,15 @@
     font-weight: 600;
     font-size: 0.95rem;
     cursor: pointer;
+    touch-action: manipulation;
     transition: color 0.16s ease;
   }
 
-  .tablist [role="tab"]:hover {
+  .screen-tab:hover {
     color: var(--on-surface);
   }
 
-  .tablist [role="tab"][aria-selected="true"] {
+  .screen-tab[aria-current="true"] {
     color: var(--primary);
 
     &::after {
@@ -879,12 +888,89 @@
     }
   }
 
-  .tabpanels {
-    display: grid;
+  .carousel-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-block-end: 0.45rem;
   }
 
-  .tabpanels > [role="tabpanel"] {
-    grid-area: 1 / 1;
+  .carousel-arrow {
+    touch-action: manipulation;
+  }
+
+  .carousel-counter {
+    min-inline-size: 2.6rem;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--on-surface-variant);
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    touch-action: manipulation;
+    scrollbar-width: none;
+    border-radius: var(--radius-lg);
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .carousel-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .carousel-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .carousel-markers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-block-start: 1rem;
+  }
+
+  .marker-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2rem;
+    min-block-size: 2rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .marker-dot {
+    inline-size: 0.55rem;
+    block-size: 0.55rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--outline-variant);
+    border: 1px solid var(--outline);
+    transition: inline-size 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .marker-btn[aria-current="true"] .marker-dot {
+    inline-size: 1.6rem;
+    background-color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .marker-btn:hover .marker-dot {
+    border-color: var(--primary);
   }
 
   .screen-card {
