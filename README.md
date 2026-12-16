@@ -86,6 +86,8 @@ downloading a large file: the download stays right at the 384 kbps limit.
 
 **Requirements:** Android 8.0 (API 26) or later.
 
+**Automatic updates with [Obtainium](https://obtainium.imranr.dev/):** add `https://github.com/jose-ponce-1/OpenNetSim` in Obtainium to install OpenNetSim and receive updates directly from GitHub Releases.
+
 <details>
 <summary>Verify the APK signature</summary>
 
