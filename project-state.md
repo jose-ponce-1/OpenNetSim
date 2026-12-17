@@ -205,20 +205,44 @@ Decisión del usuario (26/11/2026): descartar Google Play (requisito de cuenta d
    - Test de velocidad de Google cancelado y repetido enseguida (observado por el usuario el 17/11/2026 con la release): mide menos de lo configurado; si se deja terminar, el siguiente es normal. Causa medida: los sockets TCP exteriores acumulaban varios MB sin leer en el kernel (hasta 6,9 MB por conexión), que se seguían entregando por el límite. Resuelto en el cambio `clamp-outer-receive-window` (PR #11, archivado): `SO_RCVBUF` y `TCP_WINDOW_CLAMP` proporcionales a la red simulada, ajustables en caliente. Verificado por el usuario con el test oficial de M-Lab recargado 5–6 veces a mitad de prueba, sin pérdida; el de Google no se pudo repetir (IP bloqueada temporalmente).
 6. ~~Nueva interfaz~~ (Fase 14, PR #16).
 7. ~~Primera versión oficial~~ (18/11/2026): PR #17 en `main`, etiqueta `v1.0.0` y [release de GitHub](https://github.com/jose-ponce-1/OpenNetSim/releases/tag/v1.0.0) con `OpenNetSim-1.0.0.apk` firmado (esquema v2, RSA 4096; SHA-256 del APK `25ed88b2…a17a85`). Aviso «tal cual, sin garantías» en «Acerca de», README y notas de la release. README visual (logo animado en SVG, capturas en claro y oscuro, perfiles, cómo funciona) en la rama `docs/visual-readme`.
-8. Mejoras y publicación (actualizado el 16/12/2026):
+8. Mejoras y publicación (actualizado el 17/12/2026 — hoja de ruta pública en `ROADMAP.md`):
    - ~~Pantalla «Licencias de código abierto»~~ (Fase 17).
    - ~~Publicación en Google Play~~: descartada el 26/11/2026 por el requisito de cuenta de Organización con D-U-N-S para `VpnService`; la distribución se centra en **GitHub Releases** (con soporte recomendado vía **Obtainium**) y **F-Droid**.
    - ~~Metadatos Fastlane para F-Droid (`fastlane/metadata/android/` en `en-US` y `es-ES`) y primer envío a `fdroiddata`~~ (Fase 18, PR #32/#33/#34, release `v1.0.4`).
-   - **Inclusión en F-Droid (pendiente de reenvío):** el MR `!61608` recibió respuesta negativa el 10/12/2026 por *Quality Control, punto 6* (menos de 6 meses de desarrollo público activo y sin base de usuarios demostrable aún). Mantener actividad periódica y reenviar la solicitud a partir del **20/04/2027** (6 meses desde la creación del repositorio el 19/10/2026), o antes si la app acredita usuarios reales.
    - **Obtainium:** mención y enlace añadidos en `README.md` y en el sitio web (`docs/`) para instalar y actualizar OpenNetSim automáticamente desde GitHub Releases.
-   - **IzzyOnDroid (opcional):** descartado por ahora (decisión del usuario, 16/12/2026); queda como alternativa opcional dentro del ecosistema F-Droid si más adelante se decide acelerar la difusión antes de reenviar a F-Droid.
-   - `targetSdk` 37: aplazado a junio de 2027 para adaptar los cambios de comportamiento de Android 17 con margen.
-   - El aviso «Desliza para ver n perfiles más» y la animación de los chips reaparecen al volver a Simular desde otra sección (`ProfileChips.kt`). Aparcado por ahora; mejora prevista: limitar la animación a las primeras veces en `UiPreferences`.
+   - **IzzyOnDroid (opcional):** descartado por ahora (decisión del usuario, 16/12/2026); queda como alternativa opcional dentro del ecosistema F-Droid.
+9. Planificación de actividad periódica (diciembre 2026 – junio 2027, aprobada el 17/12/2026; ritmo base: **1 entrega al mes**, incorporando ítems de la bolsa de reserva si sobra tiempo):
+   - **Hito 1 — Dic. 2026 / Ene. 2027 (`v1.0.5` — Pulido UX y accesos rápidos):**
+     - Limitar la animación *nudge* y el aviso «Desliza para ver n perfiles más» de `ProfileChips.kt` mediante `UiPreferences`.
+     - **Quick Settings Tile** (`TileService`) para encender/apagar la simulación desde el panel de ajustes rápidos con el nombre del perfil activo.
+     - Botón «Reiniciar contadores» en `TelemetryScreen.kt` sin detener el túnel.
+   - **Hito 2 — Ene. / Feb. 2027 (`v1.1.0` — Filtrado por aplicaciones / *Split Tunneling*):**
+     - Ámbito de aplicaciones en `ThrottleVpnService`: todas las apps, solo seleccionadas (`addAllowedApplication`) o excluir seleccionadas (`addDisallowedApplication`), usando `<queries>` de intents lanzadores sin `QUERY_ALL_PACKAGES`.
+     - Selector buscable en Material 3 y resumen del filtro activo en la UI y en la notificación.
+   - **Hito 3 — Feb. / Mar. 2027 (`v1.2.0` — Corte total, fidelidad extra y perfiles compartibles):**
+     - Modo **Sin conexión / Blackhole** (pérdida 100 % / perfil predefinido *Offline*) para probar estados sin conectividad con interfaz activa.
+     - Fidelidad adicional en `:core`: duplicación de paquetes (`duplicatePercent`, tipo `tc netem duplicate`) y/o latencia asimétrica (subida vs. bajada).
+     - Exportar e importar perfiles guardados en JSON mediante Storage Access Framework (sin permisos de almacenamiento).
+   - **Hito 4 — Mar. / Abr. 2027 (`v1.3.0` — DNS configurable, telemetría CSV, mantenimiento y comunidad):**
+     - **DNS configurable** en `ThrottleVpnService` (presets privados/abiertos o IP personalizada en lugar de `8.8.8.8`/`1.1.1.1` fijos).
+     - **Exportación de telemetría** (CSV / resumen de sesión) desde `TelemetryScreen.kt`.
+     - Mantenimiento trimestral de dependencias (Compose BOM, AndroidX, corrutinas) y evaluación de **detekt 2.0** si es estable.
+     - Soporte comunitario: `CONTRIBUTING.md`, plantillas de issues (`.github/ISSUE_TEMPLATE/`) y actualización de web/capturas.
+   - **Hito 5 — A partir del 20/04/2027 (`v1.3.1` / `v1.4.0` — Reenvío a F-Droid):**
+     - Cumplidos los 6 meses de desarrollo público activo (`19/10/2026` → `20/04/2027`, *Quality Control, punto 6*). Auditoría Fastlane/reproducibilidad y nuevo envío/reapertura del MR en `fdroid/fdroiddata`.
+   - **Hito 6 — May. / Jun. 2027 (`v1.5.0` — `targetSdk` 37 / Android 17):**
+     - Subida a `targetSdk` 37, adaptación a cambios de comportamiento de Android 17 y verificación completa en emulador y dispositivo.
+   - **Bolsa de reserva (opcional si sobra tiempo en algún ciclo):**
+     - Control por Intents/ADB para QA automatizado (bajo ajuste explícito desactivado por defecto).
+     - Temporizador de parada automática del túnel.
+     - Widget de pantalla de inicio.
+     - Más idiomas / estructura para traducciones comunitarias.
+     - Nuevos perfiles predefinidos (p. ej. 4G congestionado o Satélite LEO).
 
 ---
 
 ## Punto de Retorno (Checkpoint)
-- **Últimos archivos modificados:** `project-state.md`, `README.md`, `docs/index.html` y `docs/app.js` (registro del resultado del MR `!61608` de F-Droid, IzzyOnDroid marcado como opcional y mención de Obtainium).
-- **Estado General:** Fases 1–18 y web bilingüe de GitHub Pages (`docs/`) en `develop` y `main`; versiones 1.0.0–1.0.4 publicadas en GitHub (etiquetas `v1.0.0`–`v1.0.4`). El MR `!61608` en `fdroid/fdroiddata` fue rechazado el 10/12/2026 por *Quality Control, punto 6* (antigüedad pública < 6 meses).
+- **Últimos archivos modificados:** `project-state.md`, `ROADMAP.md` y `README.md` (hoja de ruta de actividad periódica dic. 2026 – jun. 2027 con Hitos 1–6 aprobados y bolsa de reserva opcional).
+- **Estado General:** Fases 1–18 y web bilingüe de GitHub Pages (`docs/`) en `develop` y `main`; versiones 1.0.0–1.0.4 publicadas en GitHub (etiquetas `v1.0.0`–`v1.0.4`). El MR `!61608` en `fdroid/fdroiddata` fue rechazado el 10/12/2026 por *Quality Control, punto 6* (antigüedad pública < 6 meses); hoja de ruta mensual activa hasta el reenvío a F-Droid (≥ 20/04/2027) y `targetSdk` 37 (junio 2027).
 - **Artefacto de Distribución:** releases 1.0.0–1.0.4 en GitHub (`OpenNetSim-1.0.4.apk`, SHA-256 `41a6a59cf3ee0fffee47d81928e825b9bf496e2da3359c3c23eccfba416de082`), instalable también con actualizaciones automáticas mediante Obtainium; localmente, `app/build/outputs/apk/release/app-release.apk` (firmado con el keystore del usuario) y `app/build/outputs/apk/debug/app-debug.apk`.
-- **Siguiente acción inmediata:** mantener desarrollo/mantenimiento público y reenviar el MR a `fdroid/fdroiddata` a partir del **20/04/2027** (o antes si se acredita base de usuarios; IzzyOnDroid queda marcado como opcional); más adelante, `targetSdk` 37 en junio de 2027. Para versiones siguientes: añadir `changelogs/<versionCode>.txt` en `en-US` y `es-ES`, subir `versionCode`/`versionName`, llevar `develop` a `main`, etiqueta `vX.Y.Z` y release con el mismo keystore.
+- **Siguiente acción inmediata:** iniciar el **Hito 1 (`v1.0.5`)** mediante OpenSpec: persistir el estado del *nudge*/aviso de `ProfileChips.kt` en `UiPreferences`, implementar el Quick Settings Tile (`TileService`) y añadir el botón de reinicio de contadores en `TelemetryScreen.kt`. Para cada release: añadir `changelogs/<versionCode>.txt` en `en-US` y `es-ES`, subir `versionCode`/`versionName`, llevar `develop` a `main`, etiqueta `vX.Y.Z` y release con el mismo keystore.
